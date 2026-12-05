@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>선교소식지 아카이브</title>
+    <title>에콰도르 선교 소식지 아카이브</title>
     <style>
         body {
             font-family: 'Malgun Gothic', sans-serif;
@@ -29,7 +29,9 @@
             margin-bottom: 16px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
             border: 1px solid #f1f5f9;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 16px;
             text-decoration: none;
             transition: all 0.2s ease;
         }
@@ -37,10 +39,36 @@
             transform: translateY(-2px);
             border-color: #38bdf8;
         }
+        .issue-no {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .issue-no .no { font-size: 1.05rem; line-height: 1.1; }
+        .issue-no .label { font-size: 0.6rem; color: #94a3b8; }
+        .card-body { flex: 1; }
         .badge {
             display: inline-block;
             background: #e0f2fe;
             color: #0284c7;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .badge-old {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #64748b;
             font-size: 0.75rem;
             font-weight: bold;
             padding: 3px 8px;
@@ -57,6 +85,13 @@
             color: #94a3b8;
             font-size: 0.85rem;
         }
+        .arrow { color: #cbd5e1; font-size: 1.2rem; flex-shrink: 0; }
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-top: 36px;
+        }
     </style>
 </head>
 <body>
@@ -65,19 +100,40 @@
         <p class="subtitle">기도와 사랑으로 동역해주시는 모든 분들께 감사드립니다.</p>
     </header>
 
-    <!-- 새로운 소식지가 나올 때마다 아래 <a>...</a> 블록을 복사해서 맨 위에 추가하세요 -->
-    
-    <a href="22st_2026-12.html" class="list-card">
-        <span class="badge">최신호</span>
-        <div class="title">2026년 12월 선교 편지: 한 해를 마무리하며</div>
-        <div class="date">2026년 12월 발행</div>
+    <!-- ============================================================
+         새 소식지를 올리는 방법 (23호 예시)
+         1) issues/23rd-2027-03/ 폴더를 만들고 index.html + 이미지를 업로드
+         2) 아래 블록을 복사해서 목록 "맨 위"에 붙여넣고 링크/제호/날짜 수정
+         3) 바로 아래 카드의 badge 를 <span class="badge-old">지난 소식</span> 으로 변경
+         자세한 방법은 README.md 를 참고하세요.
+         ============================================================ -->
+
+    <!-- ▼▼ 새 호는 이 아래에 추가 ▼▼ -->
+
+    <a href="issues/22nd-2026-12/" class="list-card">
+        <div class="issue-no"><span class="no">22</span><span class="label">호</span></div>
+        <div class="card-body">
+            <span class="badge">최신호</span>
+            <div class="title">2026년 12월 선교 편지: 한 해를 마무리하며</div>
+            <div class="date">2026년 12월 발행</div>
+        </div>
+        <div class="arrow">›</div>
     </a>
 
-    <a href="21st_2026-09.html" class="list-card">
-        <span class="badge" style="background:#f1f5f9; color:#64748b;">지난 소식</span>
-        <div class="title">2026년 9월 선교 편지</div>
-        <div class="date">2026년 9월 발행</div>
+    <a href="issues/21st-2026-09/" class="list-card">
+        <div class="issue-no"><span class="no">21</span><span class="label">호</span></div>
+        <div class="card-body">
+            <span class="badge-old">지난 소식</span>
+            <div class="title">2026년 9월 선교 편지</div>
+            <div class="date">2026년 9월 발행</div>
+        </div>
+        <div class="arrow">›</div>
     </a>
 
+    <!-- ▲▲ 새 호는 이 위에 추가 ▲▲ -->
+
+    <footer>
+        기독교대한감리회 · 에콰도르 꾸엥까 바뇨스 선교공동체
+    </footer>
 </body>
 </html>
